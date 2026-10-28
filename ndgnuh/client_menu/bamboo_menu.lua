@@ -183,6 +183,8 @@ m.show = function()
 			local action = bamboo_hotkeys[key]
 			if action then
 				action()
+			else
+				action_quit()
 			end
 		end,
 	})

@@ -150,6 +150,8 @@ m.show = function()
 			local action = property_hotkeys[key]
 			if action then
 				action()
+			else
+				action_quit()
 			end
 		end,
 	})
