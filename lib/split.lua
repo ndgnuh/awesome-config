@@ -4,7 +4,6 @@ local clients_providers = require("providers.clients")
 
 local popup_registry = require("lib.popup_registry")
 local widget_registry = require("lib.widget_registry")
-local signals = require("lib.signals")
 
 local get_popup = popup_registry()
 
@@ -12,6 +11,7 @@ local is_spliting_provider = overdrip.provider(false)
 local gears = require("gears")
 local wibox = require("wibox")
 local awful = require("awful")
+local split_grabber -- late binding
 local InkWell = require("lib.widgets.InkWell")
 
 local m = {}
@@ -69,6 +69,7 @@ end
 
 function m.hide(s)
 	get_popup(s or awful.screen.focused()).visible = false
+	split_grabber:stop()
 end
 
 function m.confirm(s)
@@ -105,8 +106,9 @@ m.widget = widget_registry(function(s)
 		end
 
 		local preview
-		if c and c.content then
-			preview = wibox.widget.imagebox(gears.surface(c.content))
+		local ok, content = pcall(gears.surface, c and c.content)
+		if ok then
+			preview = wibox.widget.imagebox(content)
 		else
 			preview = wibox.widget.textbox("No preview")
 		end
@@ -148,7 +150,50 @@ function m.show(s)
 	popup.widget = m.widget(s)
 	popup.visible = true
 	popup.ontop = true
+
+	split_grabber:start()
 end
+
+local action_next = function()
+	m.select_delta(1)
+end
+
+local action_previous = function()
+	m.select_delta(-1)
+end
+
+local action_quit = function()
+	m.hide(awful.screen.focused())
+end
+
+local action_confirm = function()
+	m.confirm(awful.screen.focused())
+end
+
+local keybindings = {
+	["j"] = action_next,
+	["k"] = action_previous,
+	["l"] = action_next,
+	["h"] = action_previous,
+	["n"] = action_next,
+	["p"] = action_previous,
+	["t"] = action_confirm,
+	["Return"] = action_confirm,
+	["Space"] = action_confirm,
+	["Escape"] = action_quit,
+	["q"] = action_quit,
+}
+
+split_grabber = awful.keygrabber({
+	keypressed_callback = function(_, _, key)
+		local action = keybindings[key]
+		if action then
+			action()
+		else
+			action_quit()
+		end
+	end,
+})
 
 m.is_spliting_provider = is_spliting_provider
 m.selected_index_provider = selected_index_provider

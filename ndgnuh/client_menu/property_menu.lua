@@ -6,6 +6,7 @@ local awful = require("awful")
 
 local widgets = require("lib.widgets")
 local icons = require("assets.icons")
+local naughty = require("naughty")
 
 -- Local states
 local m = {}
@@ -138,6 +139,13 @@ end
 m.show = function()
 	-- Capture the client, toggling (e.g. minimized) may change focus
 	property_client = client.focus
+	if not property_client then
+		naughty.notification({
+			title = "Property menu",
+			message = "No focused client",
+		})
+		return
+	end
 	local p = popup.get_property_popup()
 	refresh()
 
