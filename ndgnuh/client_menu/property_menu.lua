@@ -115,7 +115,7 @@ local function build_property_widgets(c)
 		layout = wibox.layout.fixed.vertical,
 		{
 			widget = wibox.container.margin,
-			margins = 4,
+			margins = 10,
 			{
 				widget = wibox.widget.textbox,
 				markup = markup,

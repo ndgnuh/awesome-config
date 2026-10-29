@@ -3,6 +3,8 @@ local input_mode_popup -- late binding
 
 local wibox = require("wibox")
 local awful = require("awful")
+local gears = require("gears")
+local beautiful = require("beautiful")
 
 local m = {}
 
@@ -15,10 +17,19 @@ function m.hide(popup)
 end
 
 local function create_popup()
+	local radius = 10
+	local shadow_color = beautiful.primary or "#ffffffAA"
 	local p = awful.popup({
 		screen = screen.primary,
 		placement = awful.placement.centered,
 		widget = wibox.widget.textbox(""),
+		shape = function(cr, w, h)
+			gears.shape.rounded_rect(cr, w, h, radius)
+		end,
+		shadow = {
+			corner_radius = 10,
+			color = shadow_color,
+		},
 		ontop = true,
 		visible = false,
 		animation = {
