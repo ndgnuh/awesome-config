@@ -10,6 +10,9 @@
 -- Patch the `require` function to be more useful
 require("monkey_patch.require").patch()
 
+-- Probably not worth it, getmetatable(obj) == ClassTable
+-- require("monkey_patch.type").patch()
+
 -- Debug: dump a full traceback for every Lua error. The debug::error signal
 -- is emitted from inside the pcall message handler, so the erroring stack is
 -- still live here and debug.traceback() can see it.
@@ -148,11 +151,16 @@ local survival = require("lib.survival")
 
 -- Export compositor env (WAYLAND_DISPLAY, ...) to the session bus for portals/activated services.
 awful.spawn("dbus-update-activation-environment --all")
-survival.spawn.once("nm-applet")
-survival.spawn.once("keepassxc --minimized")
-survival.spawn.once("Zalo --hidden")
-survival.spawn.once("blueman-applet") -- bluetooth tray
-survival.spawn.once("udiskie --tray") -- auto-mount removable drives
+-- Just use systemd servics...
+-- local function start_service(name)
+-- 	awful.spawn([[systemctl --user start ]] .. name)
+-- end
+-- start_service("ibus-daemon.service")
+-- survival.spawn.once("nm-applet")
+-- survival.spawn.once("keepassxc --minimized")
+-- survival.spawn.once("Zalo --hidden")
+-- survival.spawn.once("blueman-applet") -- bluetooth tray
+-- survival.spawn.once("udiskie --tray") -- auto-mount removable drives
 
 -- Init functional modules
 local ibus = require("lib.ibus")
@@ -264,6 +272,12 @@ mymainmenu = awful.menu({
 		require("lib.do_not_disturb").menuitem,
 		require("lib.reload_theme").menuitem,
 		require("lib.split").menuitem,
+		{
+			"Match monitor output",
+			function()
+				require("lib.resolution-matcher").show_menu()
+			end,
+		},
 		{ "open terminal", terminal },
 	},
 })
