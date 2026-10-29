@@ -8,7 +8,6 @@ do
 	local rule = function(c)
 		local actual_floating = c.floating and not c.fullscreen
 		if actual_floating then
-			c.shape = gears.shape.rounded_rect
 			c.above = true
 			c.titlebars_enabled = true
 			c.border_width = 2
@@ -25,7 +24,6 @@ do
 				clip_directional = false, -- true: clip the shadow on sides away from the offset
 			}
 		else
-			c.shape = gears.shape.rectangle
 			c.above = false
 			c.titlebars_enabled = false
 			c.border_width = 0
