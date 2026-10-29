@@ -1,9 +1,7 @@
 ---@class modal_menu.MenuItem
 ---@field title string
 ---@field icon? string|userdata Icon path or cairo surface
----@field action? fun(item: modal_menu.MenuItem) Callback when the item is activated
----@field dismiss_on_action? boolean Close the menu after the action runs
----@field hotkey? string Key that triggers the item
+---@field action? string Name of the MenuAction to run when the item is activated
 local MenuItem = {}
 
 local function check(args, key, expected, optional)
@@ -27,9 +25,7 @@ function MenuItem.validate(args)
     assert(type(args) == "table", "MenuItem: expected table, got " .. type(args))
     check(args, "title", { "string" })
     check(args, "icon", { "string", "userdata" }, true)
-    check(args, "action", { "function" }, true)
-    check(args, "dismiss_on_action", { "boolean" }, true)
-    check(args, "hotkey", { "string" }, true)
+    check(args, "action", { "string" }, true)
     return args
 end
 
