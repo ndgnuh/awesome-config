@@ -16,7 +16,10 @@ local text_clock_command = spawn_or_cycle({
 	command = "gnome-calendar",
 	pattern = "org.gnome.Calendar",
 })
-local text_clock = wibox.widget.textclock()
+local text_clock = wibox.widget({
+	format = "<b>%a, %d/%m/%Y %H:%M</b>",
+	widget = wibox.widget.textclock,
+})
 text_clock:connect_signal("button::press", function()
 	text_clock_command:run()
 end)
