@@ -593,6 +593,7 @@ require("rules.notification")
 
 ---@param n naughty.notification The notification to display
 naughty.connect_signal("request::display", function(n)
+	n.screen = screen.primary
 	naughty.layout.box({
 		notification = n,
 		animation = {
