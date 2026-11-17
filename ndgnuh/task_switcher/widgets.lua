@@ -13,8 +13,9 @@ m.get_popup = popup_registry()
 
 m.preview_widget = overdrip.consumer_widget(function(ref)
 	local c = ref:watch(state.selected_client_provider)
-	if c and c.content then
-		local surface = gears.surface(c.content)
+	local content = c and c.content
+	if content then
+		local surface = gears.surface(content)
 		return wibox.widget({
 			widget = wibox.widget.imagebox,
 			image = surface,
