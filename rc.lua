@@ -152,10 +152,15 @@ local survival = require("lib.survival")
 -- Export compositor env (WAYLAND_DISPLAY, ...) to the session bus for portals/activated services.
 awful.spawn("dbus-update-activation-environment --all")
 -- Just use systemd servics...
--- local function start_service(name)
--- 	awful.spawn([[systemctl --user start ]] .. name)
--- end
--- start_service("ibus-daemon.service")
+local function start_service(name)
+	awful.spawn([[systemctl --user start ]] .. name)
+end
+start_service("autostart-blueman-applet.service")
+start_service("autostart-ibus-daemon.service")
+start_service("autostart-keepassxc.service")
+start_service("autostart-nm-applet.service")
+start_service("autostart-udiskie.service")
+start_service("autostart-zalo.service")
 -- survival.spawn.once("nm-applet")
 -- survival.spawn.once("keepassxc --minimized")
 -- survival.spawn.once("Zalo --hidden")
