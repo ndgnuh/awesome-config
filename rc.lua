@@ -150,7 +150,22 @@ require("ndgnuh.input_config")
 local survival = require("lib.survival")
 
 -- Export compositor env (WAYLAND_DISPLAY, ...) to the session bus for portals/activated services.
-awful.spawn("dbus-update-activation-environment --all")
+awful.spawn("dbus-update-activation-environment --systemd --all")
+
+-- Restart the portals once per session so they pick up this compositor's env.
+-- Guarded by a flag in XDG_RUNTIME_DIR: restarting on every config reload (or,
+-- as before, from ~/.zshenv on every non-interactive shell) kills any active
+-- screen share. XDG_RUNTIME_DIR is wiped on logout, so the next login reruns it.
+do
+	local portal_flag = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/somewm-portals-started"
+	if not gears.filesystem.file_readable(portal_flag) then
+		awful.spawn.with_shell(
+			"dbus-update-activation-environment --systemd --all && "
+				.. "systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-desktop-portal && "
+				.. "touch '" .. portal_flag .. "'"
+		)
+	end
+end
 -- Just use systemd servics...
 local function start_service(name)
 	awful.spawn([[systemctl --user start ]] .. name)
