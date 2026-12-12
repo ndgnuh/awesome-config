@@ -181,4 +181,16 @@ ruled.client.connect_signal("request::rules", function()
 		rule = { class = "GLWindow", name = "Makie" },
 		properties = { floating = true, ontop = true },
 	})
+
+	ruled.client.append_rule({
+		id = "Wine",
+		rule = {},
+		callback = function(c)
+			local class = c.class or ""
+			if class:lower():match("%.exe$") then
+				c.floating = true
+				c.ontop = true
+			end
+		end,
+	})
 end)

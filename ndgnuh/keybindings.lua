@@ -494,6 +494,40 @@ awful.keyboard.append_client_keybindings({
 		group = "Client",
 	}),
 
+	-- Move client to previous/next tag
+	awful.key({
+		modifiers = { modkey, "Shift" },
+		key = "h",
+		on_press = function(c)
+			local tags = c.screen.tags
+			local t = c.screen.selected_tag
+			if not t or #tags == 0 then
+				return
+			end
+			local target = tags[gears.math.cycle(#tags, t.index - 1)]
+			c:move_to_tag(target)
+			target:view_only()
+		end,
+		description = "Move client to previous tag",
+		group = "client",
+	}),
+	awful.key({
+		modifiers = { modkey, "Shift" },
+		key = "l",
+		on_press = function(c)
+			local tags = c.screen.tags
+			local t = c.screen.selected_tag
+			if not t or #tags == 0 then
+				return
+			end
+			local target = tags[gears.math.cycle(#tags, t.index + 1)]
+			c:move_to_tag(target)
+			target:view_only()
+		end,
+		description = "Move client to next tag",
+		group = "client",
+	}),
+
 	-- Minimize client
 	awful.key({
 		modifiers = { modkey },
