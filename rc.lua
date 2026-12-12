@@ -162,7 +162,9 @@ do
 		awful.spawn.with_shell(
 			"dbus-update-activation-environment --systemd --all && "
 				.. "systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-desktop-portal && "
-				.. "touch '" .. portal_flag .. "'"
+				.. "touch '"
+				.. portal_flag
+				.. "'"
 		)
 	end
 end
@@ -422,7 +424,8 @@ local mytextclock = wibox.widget({
 
 -- Fires once per screen at startup AND on monitor hotplug. Restore saved tags
 -- if this connector was previously seen; otherwise create the default set.
-screen.primary.scale = 1.25
+-- fractional scaling janks gtk apps
+-- screen.primary.scale = 1.25
 screen.connect_signal("request::desktop_decoration", function(s)
 	-- Restore saved tags if this output was previously removed
 	awful.tag({ 1 }, s, awful.layout.layouts[1])
