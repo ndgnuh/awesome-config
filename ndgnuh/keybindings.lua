@@ -6,6 +6,7 @@ local ic = require("lib.icecream")
 local manual_focus_group = require("ndgnuh.manual_focus_group")
 local runprompt = require("ndgnuh.runprompt")
 local somewm = require("somewm")
+local volume_popup = require("ndgnuh.volume_popup")
 
 local current_tag
 
@@ -369,44 +370,6 @@ local keys = {
 		group = "Media",
 	}),
 
-	-- audio (requires wpctl from wireplumber)
-	awful.key({
-		modifiers = {},
-		key = "XF86AudioRaiseVolume",
-		on_press = function()
-			awful.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")
-		end,
-		description = "raise volume",
-		group = "Audio",
-	}),
-	awful.key({
-		modifiers = {},
-		key = "XF86AudioLowerVolume",
-		on_press = function()
-			awful.spawn("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")
-		end,
-		description = "lower volume",
-		group = "Audio",
-	}),
-	awful.key({
-		modifiers = {},
-		key = "XF86AudioMute",
-		on_press = function()
-			awful.spawn("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
-		end,
-		description = "mute output",
-		group = "Audio",
-	}),
-	awful.key({
-		modifiers = {},
-		key = "XF86AudioMicMute",
-		on_press = function()
-			awful.spawn("wpctl set-mute @DEFAULT_SOURCE@ toggle")
-		end,
-		description = "mute microphone",
-		group = "Audio",
-	}),
-
 	-- brightness (requires brightnessctl)
 	awful.key({
 		modifiers = {},
@@ -464,6 +427,8 @@ local keys = {
 
 -- root._keys({})
 awful.keyboard.append_global_keybindings(keys)
+-- audio (requires wpctl from wireplumber)
+awful.keyboard.append_global_keybindings(volume_popup.get_media_keys())
 
 awful.keyboard.append_client_keybindings({
 	-- Move to volatile tag and normalize

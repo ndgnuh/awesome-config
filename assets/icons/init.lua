@@ -5,6 +5,7 @@ local dir = require("gears.filesystem").get_configuration_dir() .. "assets/icons
 local M = {}
 
 M.battery = require(modname .. ".battery")
+M.volume = require(modname .. ".volume")
 M.arrow_forward = dir .. "arrow_forward_96dp_E8EAED_FILL1_wght400_GRAD0_opsz48.svg"
 M.auto_awesome = dir .. "auto_awesome.svg"
 M.bento = dir .. "bento.svg"

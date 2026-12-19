@@ -482,6 +482,7 @@ awful.keyboard.append_global_keybindings({
 
 -- Key bindings
 require("ndgnuh.keybindings")
+require("ndgnuh.volume_popup").init()
 
 -- Client mouse bindings registered via signal so user code can append to the
 -- defaults. The same pattern repeats below for keybindings and rules.
