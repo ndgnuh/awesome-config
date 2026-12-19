@@ -575,7 +575,7 @@ require("ndgnuh.rules")
 
 -- Titlebars
 client.connect_signal("request::titlebars", function(c)
-	ic(c)
+	-- ic(c)
 	local buttons = {
 		awful.button({}, 1, function()
 			c:activate({ context = "titlebar", action = "mouse_move" })

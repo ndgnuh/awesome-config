@@ -22,7 +22,7 @@ Input, idle and locking are handled by the compositor instead.
   cycle through its open windows on any tag or screen. Each group remembers
   the last window you used in it (`lib/spawn_or_cycle.lua`).
 - **Task switcher**: `Mod4+j` / `Mod4+k` open a popup that lists every managed
-  client (`ndgnuh/task_switcher_somewm.lua`).
+  client (`ndgnuh/task_switcher/`).
 - **Manual focus group**: mark windows with `Mod4+Shift+m` and cycle through
   the marked ones with `Mod4+m` (`ndgnuh/manual_focus_group.lua`).
 - **Volatile tags**: a window can be moved to a temporary tag that is

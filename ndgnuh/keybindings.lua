@@ -174,6 +174,7 @@ local keys = {
 		key = "3",
 		on_press = spawn_or_cycle({
 			command = "Zalo",
+			class = { "zalo", "Zalo" },
 		}),
 		description = "Zalo",
 		group = "Application",

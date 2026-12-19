@@ -20,6 +20,7 @@ return {
 		"spectacle",
 		"arandr",
 		"com.example.snap_veneer",
+		"one.alynx.showmethekey",
 		"script-fu",
 	},
 	instance = {

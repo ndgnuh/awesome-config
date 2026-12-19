@@ -3,6 +3,7 @@ local ruled = require("ruled")
 local awful = require("awful")
 local apps = require("lib.apps")
 local beautiful = require("beautiful")
+local client_api = require("lib.client_api")
 
 do
 	local rule = function(c)
@@ -46,11 +47,6 @@ ruled.client.connect_signal("request::rules", function()
 			screen = awful.screen.preferred,
 			placement = awful.placement.no_overlap + awful.placement.no_offscreen,
 		},
-		callback = function(c)
-			if not c.valid then
-				c:kill()
-			end
-		end,
 	})
 
 	-- transient windows
@@ -116,54 +112,10 @@ ruled.client.connect_signal("request::rules", function()
 		},
 		callback = function(c)
 			gears.timer.delayed_call(function()
-				awful.client.move_to_volatile(c)
-				awful.client.normalize(c)
+				client_api.move_to_volatile(c)
+				client_api.normalize(c)
 				return false
 			end)
-		end,
-	})
-
-	--- All normal clients are moved to volatile tag
-	ruled.client.append_rule({
-		id = "volatile",
-		rule_any = { type = { "normal" } },
-		callback = function(c)
-			if gears.string.startswith(c.class, "xdg-desktop-portal") then
-				c.floating = true
-				awful.placement.centered(c)
-				return
-			end
-
-			--- Keep fullscreen clients fullscreen
-			if c.fullscreen then
-				return
-			end
-
-			if c.transient_for then
-				c.floating = true
-				c.above = true
-				awful.placement.centered(c)
-				return
-			end
-
-			local pid = c.pid
-			local fc = client.focus
-			if fc and fc.pid == pid then
-				if apps.match(c, "libreoffice") then
-				else
-					c.floating = true
-					c.above = true
-					awful.placement.centered(c)
-					return
-				end
-			end
-
-			if not c.floating and c.type == "normal" then
-				-- awful.client.force_normalize(c)
-				awful.client.move_to_volatile(c)
-			else
-				awful.placement.centered(c)
-			end
 		end,
 	})
 
@@ -193,4 +145,56 @@ ruled.client.connect_signal("request::rules", function()
 			end
 		end,
 	})
+end)
+
+--- All normal clients are moved to volatile tag
+local manage_callback = function(c)
+	-- ic({ c.type, c.name, c.class })
+	if c.type ~= "normal" then
+		return
+	end
+
+	if gears.string.startswith(c.class, "xdg-desktop-portal") then
+		c.floating = true
+		awful.placement.centered(c)
+		return
+	end
+
+	--- Keep fullscreen clients fullscreen
+	if c.fullscreen then
+		client_api.move_to_volatile(c)
+		return
+	end
+
+	if c.transient_for then
+		c.floating = true
+		c.above = true
+		awful.placement.centered(c)
+		return
+	end
+
+	-- local pid = c.pid
+	-- local fc = client.focus
+	-- if fc and fc ~= c and fc.pid == pid then
+	-- 	if apps.match(c, "libreoffice") then
+	-- 	else
+	-- 		c.floating = true
+	-- 		c.above = true
+	-- 		awful.placement.centered(c)
+	-- 		return
+	-- 	end
+	-- end
+
+	if not c.floating and c.type == "normal" then
+		client_api.force_normalize(c)
+		client_api.move_to_volatile(c)
+	else
+		awful.placement.centered(c)
+	end
+end
+client.connect_signal("request::manage", manage_callback)
+
+--- Disconnect before a restart reloads the config
+awesome.connect_signal("exit", function()
+	client.disconnect_signal("request::manage", manage_callback)
 end)

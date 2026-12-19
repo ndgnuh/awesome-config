@@ -54,14 +54,19 @@ end
 --- Show a menu of outputs, click one to match it with the primary screen
 function M.show_menu()
 	local items = {}
+	local primary = screen.primary.output.name
 	for i = 1, output.count() do
 		local o = output[i]
-		table.insert(items, {
-			o.name,
-			function()
-				M.apply_primary_mode(o)
-			end,
-		})
+		if o.name ~= primary then
+			local mode = o.current_mode
+			local label = mode and string.format("%s (%dx%d)", o.name, mode.width, mode.height) or o.name
+			table.insert(items, {
+				label,
+				function()
+					M.apply_primary_mode(o)
+				end,
+			})
+		end
 	end
 	local menu = awful.menu({ items = items })
 	menu:show()
